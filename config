@@ -16,3 +16,5 @@
 	permission = r
 [shell "guest@rapidcow.org"]
 	permission = r
+[shell "rapidcow@RCs-Mac-mini.local"]
+	permission = rwsx
