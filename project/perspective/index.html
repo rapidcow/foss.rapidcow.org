@@ -1,24 +1,18 @@
 [%
  # vim:filetype=tt2html
+ # NEED: skel/nav.html
  # HAVE: project/perspective/index.html
  # NEED: project/generated.css
 -%]
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
+[% WRAPPER skel/nav.html -%]
+<meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Perspective</title>
   <link rel="stylesheet" href="[% locate('project/generated.css') | xml %][% h = get_version('project/generated.css'); "?v=$h" IF h %]">
-  <style>
-    :root { color-scheme: light dark; }
-    body { max-width: 68ch; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
-    code { overflow-wrap: anywhere; }
-  </style>
-</head>
-<body>
+[% END %]
 <main>
-  <nav><a href="[% locate('project/index.html') | xml %]">Projects</a></nav>
   <h1>Perspective</h1>
   <llm-generated>
     <p>Perspective is a Python diary-backup library, also called
@@ -32,7 +26,7 @@
   hand, but halted in 2023 due to the back up completing and I was
   confronted with the scary idea of making a real application, and
   the increasing amount of code complexity (and college prep&hellip;)
-  but it is looking to be revived thanks to <a href="[% locate('project/trivnote/index.html') %]">trivnote</a>
+  but it is looking to be revived thanks to <a href="[% locate('project/trivnote/index.html') | xml %]">trivnote</a>
   <code>:3</code></p>
   <h2>Keep the dates, the words, and the attachments</h2>
   <llm-generated>

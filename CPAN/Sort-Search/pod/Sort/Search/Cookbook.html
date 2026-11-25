@@ -1,15 +1,16 @@
+[%
+ # NEED: skel/nav.html
+ # HAVE: CPAN/Sort-Search/pod/Sort/Search/Cookbook.html
+-%]
 <?xml version="1.0" ?>
- # vim:filetype=tt2html
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
-<head>
+[% WRAPPER skel/nav.html -%]
 <title>Sort::Search::Cookbook - practical examples for Sort::Search</title>
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rev="made" href="mailto:ethan@rapidcow.org" title="Pod::Html 1.35 (with xrefs by Ethan)" />
-</head>
-
-<body>
+[% END %]
 
 
 
@@ -32,13 +33,13 @@
 
 <h1 id="SYNOPSIS">SYNOPSIS</h1>
 
-<p>This is a collection of quick references and examples on how to use <a href="[% rewrite('../Search.html') | xml %]">Sort::Search</a>. It is not expected that you read this document linearly, although the first two sections here are introductory in nature, and are thus understood to have been read.</p>
+<p>This is a collection of quick references and examples on how to use <a href="[% locate('../Search.html') | xml %]">Sort::Search</a>. It is not expected that you read this document linearly, although the first two sections here are introductory in nature, and are thus understood to have been read.</p>
 
 <p>As a general rule of thumb, any existing binary search function most definitely translates to a &quot;left search&quot; here. Despite examples are provided for both, keep in mind that &quot;right search&quot; is unconventional (at least to my knowledge) and can be counterintuitive.</p>
 
 <h1 id="DEFINITION">DEFINITION</h1>
 
-<p>The terms &quot;predicate&quot;, &quot;ordering&quot;, &quot;search range&quot; are used in the same sense as they are defined in <a href="[% rewrite('../Search.html') | xml %]#Terminology">&quot;Terminology&quot; in Sort::Search</a>. In addition, assume these variables mean the following:</p>
+<p>The terms &quot;predicate&quot;, &quot;ordering&quot;, &quot;search range&quot; are used in the same sense as they are defined in <a href="[% locate('../Search.html') | xml %]#Terminology">&quot;Terminology&quot; in Sort::Search</a>. In addition, assume these variables mean the following:</p>
 
 <dl>
 
@@ -325,7 +326,7 @@ $found = validate blsrchx
 
 <h1 id="SEE-ALSO">SEE ALSO</h1>
 
-<p><a href="[% rewrite('../Search.html') | xml %]">Sort::Search</a>, the main documentation.</p>
+<p><a href="[% locate('../Search.html') | xml %]">Sort::Search</a>, the main documentation.</p>
 
 
 </body>

@@ -1,18 +1,18 @@
 [%
  # vim:filetype=tt2html
+ # NEED: skel/nav.html
  # HAVE: CPAN/List-Search/index.html
  # NEED: CPAN/index.css
 -%]
 <!DOCTYPE html>
 <html lang="en">
-<head>
-	<meta charset="UTF-8">
+[% WRAPPER skel/nav.html -%]
+<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>List::Search</title>
 	<meta name="description" content="List::Search">
 	<link rel="stylesheet" href="[% locate('CPAN/index.css') | xml %][% h = get_version('CPAN/index.css'); "?v=$h" IF h %]" type="text/css">
-</head>
-<body>
+[% END %]
 	<h1 id="NAME">List::Search</h1>
 	<p>This is an information page regarding the
 	"<a href="https://metacpan.org/dist/List-Search/">List-Search</a>"

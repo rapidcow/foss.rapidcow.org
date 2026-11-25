@@ -2,17 +2,18 @@
 # Transformation rules from $a/% to $b/%
 #
 robots.txt \
+nav.css \
 CPAN/index.css \
 CPAN/Sort-Search/00INTRO.txt \
 	CPAN/Sort-Search/index.css \
-		CPAN/Sort-Search/pod/Sort/Search.html \
-		CPAN/Sort-Search/pod/Sort/Search/Cookbook.html \
 project/generated.css \
 project/style.css:
 	cd -- ${A} && cp -- ${a}/${.TARGET} ${B}/${b}/${.TARGET}
 
 index.html \
 CPAN/index.html \
+		CPAN/Sort-Search/pod/Sort/Search.html \
+		CPAN/Sort-Search/pod/Sort/Search/Cookbook.html \
 CPAN/List-Search/index.html \
 CPAN/Sort-Search/index.html \
 project/index.html \

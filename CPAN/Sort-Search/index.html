@@ -1,18 +1,18 @@
 [%
  # vim:filetype=tt2html
+ # NEED: skel/nav.html
  # HAVE: CPAN/Sort-Search/index.html
  # NEED: CPAN/index.css
 -%]
 <!DOCTYPE html>
 <html lang="en">
-<head>
-	<meta charset="UTF-8">
+[% WRAPPER skel/nav.html -%]
+<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Sort::Search</title>
 	<meta name="description" content="general-purpose binary search functions">
 	<link rel="stylesheet" href="[% locate('CPAN/index.css') | xml %][% h = get_version('CPAN/index.css'); "?v=$h" IF h %]" type="text/css">
-</head>
-<body>
+[% END %]
 	<p><b>NOTE!</b>  If you came from the readme
 	of List-Search 0.4, the <em>correct</em> homepage (as
 	Build.PL would suggest otherwise) is <a href="[% locate('CPAN/List-Search/index.html') | xml %]">
@@ -77,7 +77,7 @@
 	<p>More is being written.  For now enjoy this!!! :)</p>
 	<h2 id="TXT">Essay</h2>
 	<p>This is being written jointly where I take a more
-	"chill" approach to things: [<a href="00INTRO.txt">00INTRO.txt</a>] [01ARRAY.txt] [02USAGE.txt]</p>
+	"chill" approach to things: [<a href="[% locate('./00INTRO.txt') | xml %]">00INTRO.txt</a>] [01ARRAY.txt] [02USAGE.txt]</p>
 	<p>Read it if you’re in for a more narrative introduction
 	to the module! :^)</p>
 </body>

@@ -1,0 +1,13 @@
+[%
+ # NEED: ${B}/${b}/nav.css
+-%]
+<head>
+[% content -%]
+<link rel="stylesheet" href="[% locate('nav.css') | xml %]?v=[% get_version('${B}/${b}/nav.css') | xml %]">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site navigation">
+  <a href="[% locate('index.html') | xml %]">FOSS.rapidcow.org</a>
+  <a href="[% locate('CPAN/index.html') | xml %]">CPAN</a>
+  <a href="[% locate('project/index.html') | xml %]">Projects</a>
+</nav>

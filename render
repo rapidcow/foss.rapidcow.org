@@ -205,7 +205,10 @@ sub rewrite
 
 		# If that matched the whole string,
 		# we are going to ".".
-		$_ = '.' if !length;
+		if (!length) {
+			($_) = $location =~ m{([^/]+)$} if $O->{site_url} =~ m{^file:}i;
+			$_ = '.' if !length;
+		}
 	}
 	# all i want for
 		$christmas;

@@ -1,17 +1,17 @@
 [%
  # vim:filetype=tt2html
+ # NEED: skel/nav.html
  # HAVE: project/archive/bridge/tophatch/index.html
  # NEED: project/style.css
 -%]
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8">
+[% WRAPPER skel/nav.html -%]
+<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>archive/bridge/tophatch</title>
 		<link rel="stylesheet" href="[% locate('project/style.css') | xml %][% h = get_version('project/style.css'); "?v=$h" IF h %]" type="text/css">
-	</head>
-	<body>
+[% END %]
 		<main>
 			<h1>org.rapidcow.archive.bridge.tophatch</h1>
 		</main>

@@ -1,7 +1,11 @@
 #
 # phony rules
 #
+MAKE site
+	NEED docs
+
 MAKE docs
+	NEED nav.css
 	NEED index.html
 	NEED robots.txt
 	NEED CPAN/index.html

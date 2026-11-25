@@ -1,18 +1,18 @@
 [%
  # vim:filetype=tt2html
+ # NEED: skel/nav.html
  # HAVE: project/archive/index.html
  # NEED: project/style.css
 -%]
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8">
+[% WRAPPER skel/nav.html -%]
+<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>project archive!!!</title>
 		<meta name="description" content="HACK HACK HACK HACK">
 		<link rel="stylesheet" href="[% locate('project/style.css') | xml %][% h = get_version('project/style.css'); "?v=$h" IF h %]" type="text/css">
-	</head>
-	<body>
+[% END %]
 		<main>
 			<h1>the (frequently enough) project archive</h1>
 			<p>Normally you shouldn’t access this page; but since you’re

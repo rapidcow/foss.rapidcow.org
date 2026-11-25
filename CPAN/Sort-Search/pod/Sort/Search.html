@@ -1,15 +1,16 @@
+[%
+ # NEED: skel/nav.html
+ # HAVE: CPAN/Sort-Search/pod/Sort/Search.html
+-%]
 <?xml version="1.0" ?>
- # vim:filetype=tt2html
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
-<head>
+[% WRAPPER skel/nav.html -%]
 <title>Sort::Search - binary search on contiguous sorted ranges</title>
 <meta http-equiv="content-type" content="text/html; charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rev="made" href="mailto:ethan@rapidcow.org" title="Pod::Html 1.35 (with xrefs by Ethan)" />
-</head>
-
-<body>
+[% END %]
 
 
 
@@ -60,7 +61,7 @@ brsrchx { ORD } ARRAY;  # any == 0  (+ to -)</code></pre>
 
 <h1 id="DESCRIPTION">DESCRIPTION</h1>
 
-<p><b>NOTE</b>: If you are new to this module, I recommend starting with <a href="[% rewrite('Search/Cookbook.html') | xml %]">Sort::Search::Cookbook</a>, which has quick references and examples for common use cases.</p>
+<p><b>NOTE</b>: If you are new to this module, I recommend starting with <a href="[% locate('./Search/Cookbook.html') | xml %]">Sort::Search::Cookbook</a>, which has quick references and examples for common use cases.</p>
 
 <h2 id="Terminology">Terminology</h2>
 
@@ -343,7 +344,7 @@ $lx = brsrch1 {$x&lt;=&gt;$_} \@a;  $ub = brsrch0 {$x&lt;=&gt;$_} \@a;  print &q
 
 <ul>
 
-<li><p>Home page: <a href="https://foss.rapidcow.org/CPAN/Sort-Search/">https://foss.rapidcow.org/CPAN/Sort-Search/</a></p>
+<li><p>Home page: <a href="[% locate('CPAN/Sort-Search/index.html') | xml %]">https://foss.rapidcow.org/CPAN/Sort-Search/</a></p>
 
 </li>
 <li><p>Git repository: <a href="https://codeberg.org/rapidcow/p5-Sort-Search">https://codeberg.org/rapidcow/p5-Sort-Search</a></p>

@@ -1,19 +1,20 @@
 [%
  # vim:filetype=tt2html
+ # NEED: skel/nav.html
  # HAVE: project/trivnote/ai.html
  # NEED: project/style.css
 -%]
 <!DOCTYPE html>
 <html lang="en">
-	<meta charset="UTF-8">
+[% WRAPPER skel/nav.html -%]
+<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>on ai</title>
 	<meta name="description" content="ai policy">
-	<link rel="stylesheet" href="../style.css[% h = get_version('project/style.css'); "?v=$h" IF h %]" type="text/css">
-</html>
-<body>
+	<link rel="stylesheet" href="[% locate('project/style.css') | xml %][% h = get_version('project/style.css'); "?v=$h" IF h %]" type="text/css">
+[% END %]
 	<h1>on ai</h1>
-	<p>[policy for the <a href=".">trivnote</a> project]</p>
+	<p>[policy for the <a href="[% locate('./index.html') | xml %]">trivnote</a> project]</p>
 	<p>I think this is sort of a mandatory footnote in the midst of
 	the <a href="https://en.wikipedia.org/wiki/AI_boom">AI boom</a>.
 	On the one hand, practically every one I meet in my university

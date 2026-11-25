@@ -1,18 +1,18 @@
 [%
  # vim:filetype=tt2html
+ # NEED: skel/nav.html
  # HAVE: project/archive/bridge/index.html
  # NEED: project/style.css
 -%]
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8">
+[% WRAPPER skel/nav.html -%]
+<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>archive/bridge</title>
 		<meta name="description" content="bridge across chasm from beyond">
 		<link rel="stylesheet" href="[% locate('project/style.css') | xml %][% h = get_version('project/style.css'); "?v=$h" IF h %]" type="text/css">
-	</head>
-	<body>
+[% END %]
 		<main>
 			<h1>The archive-bridge collection</h1>
 			<p>This is a first <q><a href="[% locate('project/archive/index.html') | xml %]">project archive</a></q> effort
@@ -114,8 +114,8 @@
 					>rapidcow.<wbr
 					>archive.<wbr
 					>bridge.<wbr
-					><a href="apple/">apple</a>.<wbr
-					><a href="apple/notes/">notes</a></code
+					><a href="[% locate('./apple/index.html') | xml %]">apple</a>.<wbr
+					><a href="[% locate('./apple/notes/index.html') | xml %]">notes</a></code
 					>.</li>
 				<li><a href="https://concepts.app/en/">Concepts</a>: I did the 14th birthday drawing for
 				my primary school friend in this app?  I haven’t
@@ -129,8 +129,8 @@
 					>rapidcow.<wbr
 					>archive.<wbr
 					>bridge.<wbr
-					><a href="tophatch/">tophatch</a>.<wbr
-					><a href="tophatch/concepts/">concepts</a></code
+					><a href="[% locate('./tophatch/index.html') | xml %]">tophatch</a>.<wbr
+					><a href="[% locate('./tophatch/concepts/index.html') | xml %]">concepts</a></code
 					>.</li>
 				<li><a href="https://apps.microsoft.com/detail/9wzdncrdkjj2?hl=en-US&gl=US">Journalist</a>: 2018 me found this
 				somehow on the Microsoft Store? 🥴  Anyways.

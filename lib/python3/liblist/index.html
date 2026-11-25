@@ -1,24 +1,18 @@
 [%
  # vim:filetype=tt2html
+ # NEED: skel/nav.html
  # HAVE: lib/python3/liblist/index.html
  # NEED: project/generated.css
 -%]
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
+[% WRAPPER skel/nav.html -%]
+<meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>liblist</title>
   <link rel="stylesheet" href="[% locate('project/generated.css') | xml %][% h = get_version('project/generated.css'); "?v=$h" IF h %]">
-  <style>
-    :root { color-scheme: light dark; }
-    body { max-width: 68ch; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
-    code { overflow-wrap: anywhere; }
-  </style>
-</head>
-<body>
+[% END %]
 <main>
-  <nav><a href="[% locate('project/index.html') | xml %]">Projects</a></nav>
   <h1>liblist</h1>
   <llm-generated>
     <p>liblist implements rapid’s property list: a small, line-oriented
