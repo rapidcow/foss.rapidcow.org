@@ -3,7 +3,7 @@
   scrollbar-gutter: stable;
 }
 
-body.internal {
+body {
   font-family: "DejaVu Serif", Georgia, serif;
   max-width: 44rem;
   margin: 1.5rem auto;

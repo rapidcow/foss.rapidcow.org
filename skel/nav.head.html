@@ -1,0 +1,6 @@
+[%
+ # vim:set ft=tt2html:
+ # HAVE: skel/nav.head.html
+ # NEED: ${B}/${b}/nav.css
+-%]
+<link rel="stylesheet" href="[% locate('nav.css') | xml %]?v=[% get_version('${B}/${b}/nav.css') | xml %]">

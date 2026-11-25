@@ -1,0 +1,13 @@
+[%
+ # vim:set ft=tt2html:
+ # HAVE: skel/nav.head.html
+-%]
+<nav class="site-nav" aria-label="Breadcrumb">
+[% FOREACH crumb IN breadcrumbs -%]
+  [% label = BLOCK %][% IF loop.first %]<b>foss</b>.rapidcow.org/[% ELSE %][% crumb.label | xml %][% END %][% END -%]
+  [% IF loop.last %]<span aria-current="page">[% label %]</span>
+  [% ELSIF crumb.path %]<a href="[% locate(crumb.path) | xml %]">[% label %]</a>
+  [% ELSE %]<span>[% label %]</span>
+  [% END -%]
+[% END -%]
+</nav>

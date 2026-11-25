@@ -1,18 +1,23 @@
 [%
  # vim:filetype=tt2html
- # NEED: skel/nav.html
+ # NEED: skel/nav.head.html
+ # NEED: skel/nav.body.html
  # HAVE: project/index.html
  # NEED: project/style.css
 -%]
 <!DOCTYPE html>
 <html lang="en">
-[% WRAPPER skel/nav.html -%]
-<meta charset="UTF-8">
+<head>
+	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Projects</title>
 	<meta name="description" content="trivnote">
 	<link rel="stylesheet" href="[% locate('project/style.css') | xml %][% h = get_version('project/style.css'); "?v=$h" IF h %]" type="text/css">
-[% END %]
+[% INCLUDE skel/nav.head.html | indent("\t") | replace('\s+$', '') -%]
+</head>
+<body>
+[% INCLUDE skel/nav.body.html | indent("\t") | replace('\s+$', '') -%]
+<main>
 	<h1>Projects</h1>
 	<ul>
 		<li><a href="[% locate('./archive/index.html') | xml %]">archive</a> (ongoing)</li>
@@ -20,4 +25,5 @@
 		<li><a href="[% locate('./siteconf/index.html') | xml %]">siteconf</a></li>
 		<li><a href="[% locate('./trivnote/index.html') | xml %]">trivnote</a> (present; companian project of archive)</li>
 	</ul>
-</body>
+</main></body>
+</html>
