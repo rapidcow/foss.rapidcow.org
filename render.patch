@@ -45,13 +45,13 @@
 +{
 +	my @parts = split m{/}, $target;
 +	my $page = pop @parts;
-+	my @trail = ({ label => 'FOSS.rapidcow.org', path => 'index.html' });
++	my @trail = ({ path => 'index.html' });
 +	my $dir = '';
 +	for my $part (@parts) {
 +		$dir .= "$part/";
 +		my $index = "${dir}index.html";
 +		push @trail, {
-+			label => $part,
++			label => "$part/",
 +			path => -f "$D->{a}/$index" ? file2uri($index) : undef,
 +		};
 +	}

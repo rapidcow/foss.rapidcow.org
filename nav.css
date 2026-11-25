@@ -1,12 +1,18 @@
-:root {
+:root:has(body.internal) {
   color-scheme: light dark;
+  scrollbar-gutter: stable;
 }
 
-body {
-  max-width: 72ch;
+body.internal {
+  font-family: "DejaVu Serif", Georgia, serif;
+  max-width: 44rem;
   margin: 1.5rem auto;
   padding: 0 clamp(1rem, 4vw, 2rem);
   line-height: 1.55;
+}
+
+pre, code, kbd, samp {
+  font-family: inherit;
 }
 
 code {
@@ -25,5 +31,5 @@ pre {
   padding-bottom: .65em;
   margin-bottom: 1.5em;
   border-bottom: 1px solid currentColor;
-  font-family: system-ui, sans-serif;
+  font-family: Palatino, "Palatino Linotype", Georgia, serif;
 }
