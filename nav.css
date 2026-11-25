@@ -12,7 +12,7 @@ body {
 }
 
 pre, code, kbd, samp {
-  font-family: inherit;
+  font-family: monospace;
 }
 
 code {
