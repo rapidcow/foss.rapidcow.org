@@ -131,6 +131,7 @@ my %v = (
 	uri2file => \&uri2file,
 	# our own
 	get_version => \&get_version,
+	breadcrumbs => \&breadcrumbs,
 	rewrite => sub {
 		die Template::Exception->new(permanent => "Directly calling rewrite is obsolete. use locate's relative form.");
 	},
@@ -188,6 +189,27 @@ $tt->process($apath, \%v, $cs->to_fs($bpath, { prog => 'E' }),
 	or die "[TT] ", $tt->error(), "\n";
 
 exit 0;  # goodbye!
+
+sub breadcrumbs
+{
+	my @parts = split m{/}, $target;
+	my $page = pop @parts;
+	my @trail = ({ label => 'FOSS.rapidcow.org', path => 'index.html' });
+	my $dir = '';
+	for my $part (@parts) {
+		$dir .= "$part/";
+		my $index = "${dir}index.html";
+		push @trail, {
+			label => $part,
+			path => -f "$D->{a}/$index" ? file2uri($index) : undef,
+		};
+	}
+	if ($page ne 'index.html') {
+		$page =~ s/\.html$//;
+		push @trail, { label => $page };
+	}
+	return \@trail;
+}
 
 # somebody told me i can't be saying christmas
 # because it wasn't christmas when i wrote this

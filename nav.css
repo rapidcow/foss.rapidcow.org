@@ -20,15 +20,10 @@ pre {
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: .4em 1.25em;
+  gap: .25em .5em;
   align-items: baseline;
   padding-bottom: .65em;
   margin-bottom: 1.5em;
   border-bottom: 1px solid currentColor;
   font-family: system-ui, sans-serif;
-}
-
-.site-nav a:first-child {
-  margin-inline-end: auto;
-  font-weight: bold;
 }

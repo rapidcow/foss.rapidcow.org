@@ -9,7 +9,7 @@
  
  my $cs = RdKw::I18N::CodeSets->locale;
  # Command-line arguments are decoded via the
-@@ -122,11 +124,16 @@
+@@ -122,11 +124,17 @@
  my %v = (
  	D => $D,
  	O => $O,
@@ -21,13 +21,14 @@
  	uri2file => \&uri2file,
 +	# our own
 +	get_version => \&get_version,
++	breadcrumbs => \&breadcrumbs,
 +	rewrite => sub {
 +		die Template::Exception->new(permanent => "Directly calling rewrite is obsolete. use locate's relative form.");
 +	},
  );
  
  #
-@@ -168,6 +175,7 @@
+@@ -168,6 +176,7 @@
  	DEFINITION => $D,
  	ENCODING => 'UTF-8',
  	INCLUDE_PATH => [ '.', $D->{a} ],
@@ -35,10 +36,31 @@
  })
  	or die "[TT] ", RdKw::WwW::GenGenLib::Template::Provider->error(), "\n";
  my $tt = Template->new({
-@@ -180,3 +188,57 @@
+@@ -180,3 +189,78 @@
  	or die "[TT] ", $tt->error(), "\n";
  
  exit 0;  # goodbye!
++
++sub breadcrumbs
++{
++	my @parts = split m{/}, $target;
++	my $page = pop @parts;
++	my @trail = ({ label => 'FOSS.rapidcow.org', path => 'index.html' });
++	my $dir = '';
++	for my $part (@parts) {
++		$dir .= "$part/";
++		my $index = "${dir}index.html";
++		push @trail, {
++			label => $part,
++			path => -f "$D->{a}/$index" ? file2uri($index) : undef,
++		};
++	}
++	if ($page ne 'index.html') {
++		$page =~ s/\.html$//;
++		push @trail, { label => $page };
++	}
++	return \@trail;
++}
 +
 +# somebody told me i can't be saying christmas
 +# because it wasn't christmas when i wrote this

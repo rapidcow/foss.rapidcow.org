@@ -6,8 +6,12 @@
 <link rel="stylesheet" href="[% locate('nav.css') | xml %]?v=[% get_version('${B}/${b}/nav.css') | xml %]">
 </head>
 <body>
-<nav class="site-nav" aria-label="Site navigation">
-  <a href="[% locate('index.html') | xml %]">FOSS.rapidcow.org</a>
-  <a href="[% locate('CPAN/index.html') | xml %]">CPAN</a>
-  <a href="[% locate('project/index.html') | xml %]">Projects</a>
+<nav class="site-nav" aria-label="Breadcrumb">
+[% FOREACH crumb IN breadcrumbs -%]
+  [% UNLESS loop.first %]<span aria-hidden="true">/</span> [% END -%]
+  [% IF loop.last %]<span aria-current="page">[% crumb.label | xml %]</span>
+  [% ELSIF crumb.path %]<a href="[% locate(crumb.path) | xml %]">[% crumb.label | xml %]</a>
+  [% ELSE %]<span>[% crumb.label | xml %]</span>
+  [% END -%]
+[% END -%]
 </nav>
