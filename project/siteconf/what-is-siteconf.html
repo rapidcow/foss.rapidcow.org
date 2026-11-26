@@ -40,7 +40,7 @@
   <p>In the interest of most people’s time (and attention,
   for something so utterly unattractive in the market of
   real <abbr title="static site generator">SSG</abbr>s and
-  <abbr title="content management systems">CMS</abbr>es)
+  <abbr title="content management system">CMS</abbr>es)
   I will keep one quick (and inaccurate) and one slow (but
   thorough) version.</p>
   <p><b>The layman pitch (and un-pitch)</b>:
@@ -119,7 +119,35 @@
       reasons to believe a lot of the things are broken
       on Windows, i prefer not to try fixing them any
       time soon.  You may consider <abbr title="Windows subsystem for Linux">WSL</abbr>.</li>
-  </ul>
+  </ul><p>addendum:</p><ul>
+    <li><b>actually, you <em>really</em> need to code</b>:
+      siteconf is intentionally <q>dumb</q>.  it doesn’t
+      know <q>pretty URLs</q> (which, for those of you
+      who don’t know, is what people call extension-less
+      URLs (<a href="https://en.wikipedia.org/wiki/Clean_URL">per Wikipedia</a>,
+      which is also <a href="https://www.w3.org/Provider/Style/URI.html">Sir TimBL’s recommendation</a>);
+      though over time it came to exclusively describe
+      URLs ending with a trailing slash, it being most
+      supported by stock configurations of most popular
+      Web servers&hellip; I guess?); you should patch
+      the TT <code>locate</code> function to post-process
+      the path (again, you can refer to
+      <a href="https://github.com/rapidcow/foss.rapidcow.org/blob/gh-pages/render.patch">my patch</a>
+      written for this very page.  (and if you must use
+      Hugo-style pretty URL, name all of your files
+      <code>index.html</code>!)
+    <br>
+      I will give a brief writeup of a sane blog setup
+      and maintain a patch for this on the master branch;
+      but I will leave it out of core since guaranteeing
+      its quality is hard as I <em>do not</em> know how
+      your specific Web server works.</li></ul><p>In general expect
+      to get hands-on and remember that the author of
+      this SSG (me) has a fervent hatred for centralized,
+      authority-managed, unrelocatable systems, that you
+      <em>will</em> need extra work to get it to live up
+      to the beauty standards of <abbr title="(Web) search-engine optimization">SEO</a>.
+    </p>
   <p><b>The technical pitch</b>: siteconf is a build
     script generator; a POSIX Makefile generator,
     specifically (though it also supports GNU Make
