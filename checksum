@@ -19,7 +19,7 @@
 # Nothing is built here: run make (or whatever) yourself first.
 #
 manifest=MY/MANIFEST
-goal=site
+goal=docs
 dir=docs
 tarball=docs.gnu.tar
 sums=archive/sha256sum.txt
