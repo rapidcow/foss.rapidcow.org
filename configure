@@ -172,12 +172,8 @@ our %Od = (
 	"www/base_url" => "/",
 	"www/site_url" => "https://foss.rapidcow.org",
 );
-our %DK = (
-
-);
-our %OK = (
-
-);
+our %DK = ();
+our %OK = ();
 
 # Help text: [ flag, description, default ]
 # The default is deferred in a lambda for some reason.
