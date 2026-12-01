@@ -2,7 +2,7 @@
 #
 # configure -- written by `siteconf -i' version 0.03_00.
 #
-# options: -Sa=. -Sb=docs -Obase_url=/ -Osite_url=https://foss.rapidcow.org -P web -MRdKw::WwW::GenGenLib::Template::Provider -MTemplate=3.103
+# options: -Sa=. -Sb=docs -Owww.base_url=/ -Owww.site_url=https://foss.rapidcow.org -P web -MRdKw::WwW::GenGenLib::Template::Provider -MTemplate=3.103
 #
 
 use utf8;
@@ -169,8 +169,8 @@ our %Dd = (
 	e => ".ok",
 );
 our %Od = (
-	base_url => "/",
-	site_url => "https://foss.rapidcow.org",
+	"www/base_url" => "/",
+	"www/site_url" => "https://foss.rapidcow.org",
 );
 our %DK = (
 
@@ -200,8 +200,8 @@ our @VARHELP = (
 		sub { ('%#Q', $Dd{e}); } ],
 );
 our @OPTHELP = (
-	[ "-Obase_url", "", sub { defined $Od{base_url} ? ('%#Q', $Od{base_url}) : (); } ],
-	[ "-Osite_url", "", sub { defined $Od{site_url} ? ('%#Q', $Od{site_url}) : (); } ],
+	[ "-Owww.base_url", N__("Host-relative base URL"), sub { defined $Od{"www/base_url"} ? ('%#Q', $Od{"www/base_url"}) : (); } ],
+	[ "-Owww.site_url", N__("Absolute base URL"), sub { defined $Od{"www/site_url"} ? ('%#Q', $Od{"www/site_url"}) : (); } ],
 );
 our @FLAGHELP = (
 	[ '-C', N__("Code set overrides (see I18N::CodeSets)") ],
