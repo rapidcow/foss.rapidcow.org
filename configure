@@ -75,7 +75,10 @@ my $estat = 0;
 our @NEED;
 BEGIN {
 	@NEED = (
-		[ "RdKw::WwW::GenGenLib::Template::Provider", 0 ],		[ "RdKw::WwW::GenLib", "0.03_00" ],		[ "Template", "3.103" ],
+		[ "RdKw::WwW::GenGenLib::Template::Provider", 0 ],
+		[ "RdKw::WwW::GenLib", "0.03_00" ],
+		[ "Template", "3.103" ],
+
 );
 }
 
