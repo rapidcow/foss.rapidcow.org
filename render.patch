@@ -1,6 +1,6 @@
 --- a/render
 +++ b/render
-@@ -42,6 +42,8 @@
+@@ -43,6 +43,8 @@
  use RdKw::WwW::GenLib 0.03_00 qw( parse_base locate file2uri uri2file );
  use Template;
  use RdKw::WwW::GenGenLib::Template::Provider;
@@ -9,7 +9,7 @@
  
  # The definitions and options this renderer reads, and so what
  # templates see as D and O.  Add the names that your templates use.
-@@ -159,13 +161,18 @@
+@@ -160,13 +162,18 @@
  	file => sub { @_ ? uri2file($_[0], prog => $prog) : $file; },
  	setpath => sub { $path = $_[0]; ''; },
  	setfile => sub { $file = $_[0]; ''; },
@@ -29,7 +29,7 @@
  );
  
  #
-@@ -207,6 +214,8 @@
+@@ -208,6 +215,8 @@
  	DEFINITION => \%D,
  	ENCODING => 'UTF-8',
  	INCLUDE_PATH => [ '.', $D{a} ],
@@ -38,7 +38,7 @@
  })
  	or die status 0, "[TT] ", RdKw::WwW::GenGenLib::Template::Provider->error(), "\n";
  my $tt = Template->new({
-@@ -228,3 +237,78 @@
+@@ -229,3 +238,78 @@
  	or die status 0, $cs->tagmsg($prog => $cs->diag(__("cannot write to stdout: %m")));
  
  exit 0;  # goodbye!
