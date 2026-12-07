@@ -14,6 +14,10 @@ do
 done
 shift $(( OPTIND - 1 ))
 
+generated=$(mktemp -d "${TMPDIR:-/tmp}/www-foss-upgrade.XXXXXX")
+trap 'rm -rf "$generated"' EXIT
+trap 'exit 1' HUP INT TERM
+
 init ()
 {
 	# Template 3.103 started turning ' into &#39;
@@ -21,30 +25,41 @@ init ()
 	# pinning here.
 	siteconf -i -Sa=. -Sb=docs -Owww.base_url=/ -Owww.site_url=https://foss.rapidcow.org -P web \
 		-MRdKw::WwW::GenGenLib::Template::Provider -MTemplate=3.103 "$@" \
-		-DA@ -Db@{target} -Dbin.ruby@=ruby -Owebrick.port@=8000
+		-DA@ -Db@{target} -Dbin.ruby@ -Owebrick.port@=8000
 }
 save ()
 {
-	diff -u -L a/render -L b/render render.new render > render.patch
+	for name in configure render
+	do
+		diff -u -L "a/$name" -L "b/$name" "$name.new" "$name" > "$name.patch" || [ $? -eq 1 ]
+	done
 }
 
 if [ $save -eq 0 ]
 then
 (
 	set -x
-	mv render render.old
-	init -f
-	cp render render.new
-	patch < render.patch
-	diff -q render render.old || save
+	(cd "$generated" && init -f)
+	for name in configure render
+	do
+		cp "$generated/$name" "$name.new"
+		cp "$name.new" "$name"
+	done
+	for name in configure render
+	do
+		if [ -s "$name.patch" ]; then
+			patch "$name" < "$name.patch"
+		fi
+	done
 )
 else
 (
 	set -x
-	mv render render.old
-	init -f
-	mv render render.new
-	mv render.old render
+	(cd "$generated" && init -f)
+	for name in configure render
+	do
+		cp "$generated/$name" "$name.new"
+	done
 	save
 )
 fi

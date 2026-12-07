@@ -1,19 +1,24 @@
-#!/bin/sh
-port=8080
-cd "$(dirname "$0")" || exit
-while getopts hp: o
-do
-	case ${o} in
-	h)
-		echo "usage: $0 [-p PORT]"
-		;;
-	p)
-		port=${OPTARG}
-		;;
-	?)
-		exit 1
-		;;
-	esac
-done
-shift $(( OPTIND - 1 ))
-exec ruby -run -e httpd -- -p "${port}" "${1:-docs/}"
+#!/usr/bin/env ruby
+require 'optparse'
+require 'webrick'
+
+# Keep WEBrick's file handling, with the same .html URLs as the public site.
+class SiteFiles < WEBrick::HTTPServlet::FileHandler
+  private
+
+  def search_file(request, response, basename)
+    super || (File.extname(basename).empty? && super(request, response, basename + '.html'))
+  end
+end
+
+port = 8080
+OptionParser.new do |options|
+  options.banner = "usage: #{$0} [-p PORT] [DIRECTORY]"
+  options.on('-p PORT', Integer) { |value| port = value }
+  options.on('-h', '--help') { puts options; exit }
+end.parse!
+
+server = WEBrick::HTTPServer.new(:Port => port)
+server.mount('/', SiteFiles, ARGV.fetch(0, 'docs'))
+%w[INT TERM].each { |signal| Signal.trap(signal) { server.shutdown } }
+server.start

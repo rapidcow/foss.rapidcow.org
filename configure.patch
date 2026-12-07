@@ -1,0 +1,54 @@
+--- a/configure
++++ b/configure
+@@ -109,8 +109,35 @@
+ 		"missing %q option"), do { (my $n = $site_url) =~ tr|/|.|; $n; }));
+ 	eval { RdKw::WwW::GenLib::parse_base(@$O{qw( www/site_url www/base_url )}); 1; }
+ 		or die $cs->tagmsg(E => $@);
++	configure_ruby($D);
+ }
+ 
++sub configure_ruby
++{
++	my ($D) = @_;
++	unless (defined $D->{'bin/ruby'} && length $D->{'bin/ruby'}) {
++		$D->{'bin/ruby'} = -f 'Gemfile' || -f 'gems.rb' || defined $ENV{BUNDLE_GEMFILE}
++			? 'bundle exec ruby' : 'ruby';
++		foreach my $command ($D->{'bin/ruby'} eq 'ruby' ? ('ruby') : ('bundle', 'ruby')) {
++			system('/bin/sh', '-c', "command -v $command >/dev/null 2>&1") == 0
++				or die "E: missing $command on PATH; set -Dbin.ruby='...'.\n";
++		}
++	}
++	my $check = <<'RUBY';
++begin
++  require 'webrick'
++rescue LoadError => error
++  warn "E: missing Ruby module 'webrick': #{error.message}"
++  exit 1
++end
++RUBY
++	# bin.ruby is a shell command, so it may include `bundle exec'.
++	my $rc = system('/bin/sh', '-c', $D->{'bin/ruby'} . ' -e "$1"', 'ruby-check', $check);
++	$rc == -1 and die "E: could not run Ruby: $!\n";
++	$rc & 127 and die sprintf "E: Ruby died on signal %d\n", $rc & 127;
++	exit($rc >> 8) if $rc;
++}
++
+ BEGIN {
+ 	my @bad;
+ 	foreach my $need (@NEED) {
+@@ -171,6 +198,7 @@
+ 	R => "Makefile.in",
+ 	a => ".",
+ 	b => "docs",
++	"bin/ruby" => undef,
+ 	c => "temp",
+ 	e => ".ok",
+ );
+@@ -200,6 +228,7 @@
+ 	[ '-DR', N__('Transformation rules, from current directory'), $Dd{R} ],
+ 	[ '-DF', N__('Manifest, from current directory'), $Dd{F} ],
+ 	[ '-De', N__('Directory marker'), $Dd{e} ],
++	[ "-Dbin.ruby", "Ruby command for the preview server", $Dd{"bin/ruby"} ],
+ );
+ our @OHELP = (
+ 	[ "-Owebrick.port", "", $Od{"webrick/port"} ],
