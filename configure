@@ -2,7 +2,7 @@
 #
 # configure -- written by `siteconf -i' version 0.03_00.
 #
-# options: -Sa=. -Sb=docs -Owww.base_url=/ -Owww.site_url=https://foss.rapidcow.org -P web -MRdKw::WwW::GenGenLib::Template::Provider -MTemplate=3.103 '-Db@{target}' -Dbin.ruby@=ruby -Owebrick.port@=8000
+# options: -Sa=. -Sb=docs -Owww.base_url=/ -Owww.site_url=https://foss.rapidcow.org -P web -MRdKw::WwW::GenGenLib::Template::Provider -MTemplate=3.103 -DA@ '-Db@{target}' -Dbin.ruby@=ruby -Owebrick.port@=8000
 #
 
 use utf8;
@@ -181,6 +181,7 @@ our %Od = (
 	"www/site_url" => "https://foss.rapidcow.org",
 );
 our %DK = (
+	A => 1,
 	b => "1,target",
 	"bin/ruby" => 1,
 );

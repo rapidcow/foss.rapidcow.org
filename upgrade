@@ -21,7 +21,7 @@ init ()
 	# pinning here.
 	siteconf -i -Sa=. -Sb=docs -Owww.base_url=/ -Owww.site_url=https://foss.rapidcow.org -P web \
 		-MRdKw::WwW::GenGenLib::Template::Provider -MTemplate=3.103 "$@" \
-		-Db@{target} -Dbin.ruby@=ruby -Owebrick.port@=8000
+		-DA@ -Db@{target} -Dbin.ruby@=ruby -Owebrick.port@=8000
 }
 save ()
 {

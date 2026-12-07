@@ -11,6 +11,7 @@ clean:
 
 dev: docs
 	cd -- ${Bdir} && \
+	IFS= read -r A < MY/var/A && \
 	IFS= read -r b < MY/var/target && \
 	IFS= read -r p < MY/opt/webrick/port && \
-	${A:Q}/view -p "$${p}" -- "$${b}"
+	$${A}/view -p "$${p}" -- "$${b}"
