@@ -16,4 +16,4 @@ do
 	esac
 done
 shift $(( OPTIND - 1 ))
-exec ruby -run -e httpd -- docs/ -p "${port}"
+exec ruby -run -e httpd -- -p "${port}" "${1:-docs/}"
