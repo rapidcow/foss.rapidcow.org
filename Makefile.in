@@ -8,7 +8,7 @@ CPAN/Sort-Search/00INTRO.txt \
 	CPAN/Sort-Search/index.css \
 project/generated.css \
 project/style.css:
-	cd -- ${A} && cp -- ${a}/${.TARGET} ${B}/${b}/${.TARGET}
+	cd -- ${A:Q} && cp -- ${a:Q}/${.IMPSRC:Q} ${B:Q}/${b:Q}/${.TARGET:Q}
 
 index.html \
 CPAN/index.html \
@@ -31,4 +31,4 @@ project/siteconf/index.html \
 project/trivnote/index.html \
 	project/trivnote/ai.html \
 	project/trivnote/help.html: render
-	cd -- ${A} && ${^X} render -B ${B} -- ${a}/${.TARGET} ${B}/${b}/${.TARGET}
+	cd -- ${A:Q} && ${^X:Q} render -B ${B:Q} -- ${a:Q}/${.IMPSRC:Q} ${B:Q}/${b:Q}/${.TARGET:Q}
