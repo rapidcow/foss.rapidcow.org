@@ -22,9 +22,13 @@
 	Packages are not built but I will tag the git releases
 	(and maybe a change log when I find convenient)</p>
 
-	<p><b>!!IMPORTANT!!</b> siteconf 0.03 is taking a surprising
-	amount of time to stabilize and finalize and to get it to not
-	suck in general.  <b>PLEASE DO NOT USE!!!  TAGS WILL MOVE.</b></p>
+	<p>For now, I believe that most things have stabilized
+	for siteconf 0.03; though still expect hot fixes and
+	re-tags until&hellip; maybe after I have fully migrated
+	all my websites (old or new) to this (around, say,
+	early 2027). :)  Until then I will not be increasing
+	the version; siteconf is very much <q>done</q>, modulo
+	bugs and portability issues.</p>
 
 	<p>As of now, the latest versions of&hellip;</p>
 	<ul>
@@ -64,6 +68,15 @@
 	The siteconf-l10n source tree contains gettext translation
 	for Simplified Chinese (which is at present, vastly
 	LLM-generated).</p>
+
+	<p>As of siteconf 0.03, there is minimal Windows support
+	(i.e. <code>$^O eq MSWin32</code>, or Strawberry Perl)
+	support, <em>provided</em> that your build backend runs
+	a POSIX Bourne shell.  (The <code>:Q</code> modifier only
+	knows how to quote for a Bourne shell.)  Even if you
+	happen to not run into bugs with path separators, you
+	are much better off cygwin (e.g. Git Bash), MinGW (e.g.
+	MSYS2), or WSL.</p>
 
 	<p>Mirrors on <a href="https://github.com/rapidcow/siteconf">GitHub</a>,
 	<a href="https://gitlab.com/rapidcow/siteconf">GitLab</a>,
