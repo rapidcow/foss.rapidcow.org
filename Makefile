@@ -1,15 +1,15 @@
 Bdir=	.
-.PHONY:	app clean dev
+.PHONY: docs clean dev
 
-site:
+docs:
 	./bootstrap -q
-	redo site
+	redo docs
 
 clean:
 	./bootstrap -q
 	redo clean
 
-dev: site
+dev: docs
 	cd -- ${Bdir} && \
 	IFS= read -r b < MY/var/target && \
 	IFS= read -r p < MY/var/opt/webrick/port && \
