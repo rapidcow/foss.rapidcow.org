@@ -164,7 +164,7 @@ my %v = (
 	file => sub { @_ ? uri2file($_[0], prog => $prog) : $file; },
 	setpath => sub { $path = $_[0]; ''; },
 	setfile => sub { $file = $_[0]; ''; },
-	locate => sub { rewrite(@O{qw( www/site_url www/base_url )}, $path, @_); },
+	locate => sub { rewrite(locate(@O{qw( www/site_url www/base_url )}, $path, @_)); },
 	# Options come as a list or, from a template, as a hash.
 	escape => sub {
 		my ($s, @opt) = @_;
