@@ -36,18 +36,11 @@
  BEGIN {
  	my @bad;
  	foreach my $need (@NEED) {
-@@ -171,6 +198,7 @@
- 	R => "Makefile.in",
- 	a => ".",
- 	b => "docs",
-+	"bin/ruby" => undef,
- 	c => "temp",
- 	e => ".ok",
- );
-@@ -200,6 +228,7 @@
+@@ -201,7 +228,7 @@
  	[ '-DR', N__('Transformation rules, from current directory'), $Dd{R} ],
  	[ '-DF', N__('Manifest, from current directory'), $Dd{F} ],
  	[ '-De', N__('Directory marker'), $Dd{e} ],
+-	[ "-Dbin.ruby", "", $Dd{"bin/ruby"} ],
 +	[ "-Dbin.ruby", "Ruby command for the preview server", $Dd{"bin/ruby"} ],
  );
  our @OHELP = (
