@@ -303,10 +303,10 @@ sub get_version
 		defined $error and die "Access denied: $error\n";
 		defined $path or die "File `$name'$aka not found\n";
 		open my $fh, '<:raw', $cs->to_fs($path, { prog => 'get_version' })
-			or die "open `$path' (aka `$name'): $!\n";
+			or die "open `$path'$aka: $!\n";
 		my $digest = Digest::SHA->new(1);
 		$digest->addfile($fh);
-		close $fh or die "close `$path' (aka `$name'): $!\n";
+		close $fh or die "close `$path'$aka: $!\n";
 		(my $hash = $digest->b64digest()) =~ tr'+/='-_.';
 		$hash;
 	};
