@@ -20,3 +20,8 @@
 	permission = rwsx
 [shell "rapidcow@RCs-T480.local"]
 	permission = rwsx
+[uploadpack]
+	hideRefs = refs/info/anchor
+	hideRefs = refs/info/keep
+[receive]
+	autoGc = false
