@@ -1,8 +1,8 @@
 --- a/configure
 +++ b/configure
-@@ -109,8 +109,35 @@
+@@ -111,8 +111,35 @@
  		"missing %q option"), do { (my $n = $site_url) =~ tr|/|.|; $n; }));
- 	eval { RdKw::WwW::GenLib::parse_base(@$O{qw( www/site_url www/base_url )}); 1; }
+ 	eval { RdKw::WwW::GenLib::parse_base(@$O{$site_url, $base_url}); 1; }
  		or die $cs->tagmsg(E => $@);
 +	configure_ruby($D);
  }
@@ -36,7 +36,7 @@
  BEGIN {
  	my @bad;
  	foreach my $need (@NEED) {
-@@ -201,7 +228,7 @@
+@@ -203,7 +230,7 @@
  	[ '-DR', N__('Transformation rules, from current directory'), $Dd{R} ],
  	[ '-DF', N__('Manifest, from current directory'), $Dd{F} ],
  	[ '-De', N__('Directory marker'), $Dd{e} ],
