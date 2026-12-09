@@ -7,9 +7,21 @@
 +use Digest::SHA;
 +use File::Spec;
  
- # The definitions and options this renderer reads, and so what
- # templates see as D and O.  Add the names that your templates use.
-@@ -160,13 +162,18 @@
+ # Definitions and options this renderer reads, exposed
+ # under D and O.  Add names that your templates use here!
+@@ -144,7 +146,10 @@
+ 	: defined $head{GIVE} ? file2uri($head{GIVE}, prog => $prog)
+ 	: defined $implicit ? file2uri($implicit, prog => $prog)
+ 	: die status 0, $cs->tagmsg(E => $cs->diag(__(
+-		'cannot infer path for %q'), $apath))
++		# HEY!  Leave the ${...}s, -v, GIVE and PAVE alone.
++		'%#q should be under ${a}, ${B}/${b} or ${B}/${c}, '
++		. "or have a GIVE or PAVE, or be given -v path or -v file."),
++		$apath))
+ 	) =~ s/\A\/+//;
+ 
+ #
+@@ -159,13 +164,18 @@
  	file => sub { @_ ? uri2file($_[0], prog => $prog) : $file; },
  	setpath => sub { $path = $_[0]; ''; },
  	setfile => sub { $file = $_[0]; ''; },
@@ -29,7 +41,7 @@
  );
  
  #
-@@ -208,6 +215,8 @@
+@@ -207,6 +217,8 @@
  	DEFINITION => \%D,
  	ENCODING => 'UTF-8',
  	INCLUDE_PATH => [ '.', $D{a} ],
@@ -38,7 +50,7 @@
  })
  	or die status 0, "[TT] ", RdKw::WwW::GenGenLib::Template::Provider->error(), "\n";
  my $tt = Template->new({
-@@ -229,3 +238,78 @@
+@@ -228,3 +240,71 @@
  	or die status 0, $cs->tagmsg($prog => $cs->diag(__("cannot write to stdout: %m")));
  
  exit 0;  # goodbye!
@@ -64,31 +76,24 @@
 +	return \@trail;
 +}
 +
-+# somebody told me i can't be saying christmas
-+# because it wasn't christmas when i wrote this
-+# >:(  well i say christmas is a state of the
-+# mind rather than a time of the year!  (i am
-+# baseless in a debate i will never win in.
-+# please help)
-+sub rewrite
-+{
-+	my ($christmas) = @_;
-+	for ($christmas) {
-+		s{([^/]+)\.html$}
-+		 {( $1 eq "index" ? "" : $1 )}eig
-+		if ($O{'www/site_url'} =~ m{^https?://}i);
++           # URL rewrite for a web server that tries $uri.html
++           # and $uri/index.html in addition to a naive lookup:
++           # so for instance, $uri = "about" loads about.html,
++           # and $uri = "blog/" loads blog/index.html.
++           sub rewrite
++           {
++               my ($uri) = @_;
++               if ($O{$site_url} =~ m{^https?://}i) {
++                   if ($uri =~ s{([^/]+)\.html$}{(
++                       $1 eq "index" ? "" : $1 )}eig)
++                   {
++                       $uri = '.' unless length $uri;
++                       $uri =~ s{/$}{} if $uri =~ m{(?:\A|/)\.\./\z};
++                   }
++               }
++               $uri;
++           }
 +
-+		# If that matched the whole string,
-+		# we are going to ".".
-+		if (!length) {
-+			($_) = $path =~ m{([^/]+)$} if ($O{'www/site_url'} =~ m{^file:}i);
-+			$_ = '.' if !length;
-+		}
-+	}
-+	# all i want for
-+		$christmas;
-+			# is ?
-+}
 +
 +# Version the built bytes of a declared resource (NEED it in the header):
 +# get_version("${D.B}/${D.b}/x.css"), or as written out.
