@@ -1,18 +1,8 @@
 --- a/configure
 +++ b/configure
-@@ -21,9 +21,7 @@
- # Bootstrap code.
- our @CORE;
- BEGIN {
--	# version.pm before 0.9913 compares 0.01_00 below '0.0100'.
- 	@CORE = (
--		[ "version" => '0.9913' ],
- 		[ "RdKw::I18N::CodeSets" => '0' ],
- 		[ "RdKw::L10N::TextDomain" => '0' ],
- 		[ "RdKw::WwW::GenGenLib" => '0.0100' ],
-@@ -111,8 +109,35 @@
+@@ -109,8 +109,35 @@
  		"missing %q option"), do { (my $n = $site_url) =~ tr|/|.|; $n; }));
- 	eval { RdKw::WwW::GenLib::parse_base(@$O{$site_url, $base_url}); 1; }
+ 	eval { RdKw::WwW::GenLib::parse_base(@$O{qw( www/site_url www/base_url )}); 1; }
  		or die $cs->tagmsg(E => $@);
 +	configure_ruby($D);
  }
@@ -46,7 +36,7 @@
  BEGIN {
  	my @bad;
  	foreach my $need (@NEED) {
-@@ -203,7 +228,7 @@
+@@ -201,7 +228,7 @@
  	[ '-DR', N__('Transformation rules, from current directory'), $Dd{R} ],
  	[ '-DF', N__('Manifest, from current directory'), $Dd{F} ],
  	[ '-De', N__('Directory marker'), $Dd{e} ],
@@ -55,29 +45,3 @@
  );
  our @OHELP = (
  	[ "-Owebrick.port", "", $Od{"webrick/port"} ],
-@@ -216,15 +241,6 @@
- 	[ '-q', N__('Disable tips'), undef, '--quiet' ],
- );
- 
--# Good-enough display width: only recognizes
--# well-known wide-width character like CJK.
--sub measure
--{
--	my ($s) = @_;
--	my $wide = eval { scalar(() = $s =~ /[\p{Ea=W}\p{Ea=F}]/g) } || 0;
--	length($s) + $wide;
--}
--
- sub section
- {
- 	my ($w, @row) = @_;
-@@ -251,8 +267,7 @@
- 		}
- 		my $first = shift @line;
- 		$first = ' ' x 2 . $first if length($first);
--		my $pad = $w - measure($flag);
--		$text .= ' ' x 2 . $flag .' ' x ($pad > 0 ? $pad : 0) . "$first\n";
-+		$text .= sprintf("  %-*s%s\n", $w, $flag, $first); # XXX: $flag may be full-width!
- 		$text .= ' ' x ($w + 3) . "$_\n" for @line;
- 	}
- 	$text;
