@@ -7,19 +7,20 @@
 +use Digest::SHA;
 +use File::Spec;
  
- # The definitions and options this renderer reads, and so what
- # templates see as D and O.  Add the names that your templates use.
-@@ -160,13 +162,18 @@
- 	file => sub { @_ ? uri2file($_[0], prog => $prog) : $file; },
- 	setpath => sub { $path = $_[0]; ''; },
- 	setfile => sub { $file = $_[0]; ''; },
+ # Definitions and options this renderer reads, exposed
+ # under D and O.  Add names that your templates use here!
+@@ -204,7 +206,7 @@
+ 		$file = $_[0];
+ 		!!0;
+ 	},
 -	locate => sub { locate(@O{qw( www/site_url www/base_url )}, $path, @_); },
 +	locate => sub { rewrite(locate(@O{qw( www/site_url www/base_url )}, $path, @_)); },
- 	# Options come as a list or, from a template, as a hash.
- 	escape => sub {
- 		my ($s, @opt) = @_;
- 		@opt = %{ $opt[0] } if @opt == 1 && ref $opt[0] eq 'HASH';
- 		escape_dep($s, @opt);
+ 	escape => sub {# (FILE[, unicode => 1, unicode_space => 1])
+ 		my $me = 'escape';
+ 		@_ == 1 || @_ == 2
+@@ -235,6 +237,11 @@
+ 			or die Template::Exception->new($me => $@);
+ 		$out;
  	},
 +	get_version => \&get_version,
 +	breadcrumbs => \&breadcrumbs,
@@ -29,7 +30,7 @@
  );
  
  #
-@@ -208,6 +215,8 @@
+@@ -276,6 +283,8 @@
  	DEFINITION => \%D,
  	ENCODING => 'UTF-8',
  	INCLUDE_PATH => [ '.', $D{a} ],
@@ -38,7 +39,7 @@
  })
  	or die status 0, "[TT] ", RdKw::WwW::GenGenLib::Template::Provider->error(), "\n";
  my $tt = Template->new({
-@@ -229,3 +238,78 @@
+@@ -297,3 +306,78 @@
  	or die status 0, $cs->tagmsg($prog => $cs->diag(__("cannot write to stdout: %m")));
  
  exit 0;  # goodbye!
