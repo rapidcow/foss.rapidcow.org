@@ -1,10 +1,7 @@
 --- a/configure
 +++ b/configure
-@@ -109,8 +109,35 @@
- 		"missing %q option"), do { (my $n = $site_url) =~ tr|/|.|; $n; }));
- 	eval { RdKw::WwW::GenLib::parse_base(@$O{$site_url, $base_url}); 1; }
- 		or die $cs->tagmsg(E => $@);
-+	configure_ruby($D);
+@@ -114,6 +114,32 @@
+ 	}
  }
  
 +sub configure_ruby
@@ -36,12 +33,20 @@
  BEGIN {
  	my @bad;
  	foreach my $need (@NEED) {
-@@ -201,7 +228,7 @@
- 	[ '-DR', N__('Transformation rules, from current directory'), $Dd{R} ],
- 	[ '-DF', N__('Manifest, from current directory'), $Dd{F} ],
+@@ -204,7 +230,7 @@
+ 	[ '-DR', N__('Makefile, from the current directory'), $Dd{R} ],
+ 	[ '-DF', N__('Manifest, from the current directory'), $Dd{F} ],
  	[ '-De', N__('Directory marker'), $Dd{e} ],
 -	[ "-Dbin.ruby", "", $Dd{"bin/ruby"} ],
 +	[ "-Dbin.ruby", "Ruby command for the preview server", $Dd{"bin/ruby"} ],
  );
  our @OHELP = (
  	[ "-Owebrick.port", "", $Od{"webrick/port"} ],
+@@ -426,6 +452,7 @@
+ $D{e} =~ m!/! and die status 0, $cs->tagmsg(E => $cs->diag(__(
+ 	'${%s} may not contain a directory component.'), 'e'));
+ preset_finish(\%D, \%O) if defined &preset_finish;
++configure_ruby(\%D);
+ 
+ foreach (
+ 	[ config => 'var', \%d, \%dk, \%D, \%Dk ],

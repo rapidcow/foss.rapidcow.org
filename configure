@@ -104,12 +104,14 @@ sub preset_finish
 {
 	my ($D, $O) = @_;
 	my ($site_url, $base_url) = qw( www/site_url www/base_url );
-	defined $O->{$site_url}
-		or die status 0, $cs->tagmsg(E => $cs->diag(__(
-		"missing %q option"), do { (my $n = $site_url) =~ tr|/|.|; $n; }));
-	eval { RdKw::WwW::GenLib::parse_base(@$O{$site_url, $base_url}); 1; }
-		or die $cs->tagmsg(E => $@);
-	configure_ruby($D);
+	# Both options are optional and nullable, and a missing one is undef.
+	# A page that locates `/x' or `//x' should JUST-NEED them.  parse_base
+	# fills in an undef base_url from site_url.  With both undef, locate
+	# makes only relative paths.
+	if (defined $O->{$site_url} || defined $O->{$base_url}) {
+		eval { RdKw::WwW::GenLib::parse_base(@$O{$site_url, $base_url}) }
+			or die $cs->tagmsg(E => $@);
+	}
 }
 
 sub configure_ruby
@@ -220,13 +222,13 @@ our %OK = (
 # The default may be a plain scalar or a lambda that
 # returns the format parameters passed to $cs->diag.
 our @DHELP = (
-	[ '-DA', N__('Project root, seen from current directory'), $Dd{A} ],
-	[ '-DB', N__('Build directory, seen from the source tree'), $Dd{B} ],
-	[ '-Da', N__('Source directory, seen from the source tree'), $Dd{a} ],
-	[ '-Db', N__('Target directory, seen from the build directory'), $Dd{b} ],
-	[ '-Dc', N__('Cache directory, seen from the build directory'), $Dd{c} ],
-	[ '-DR', N__('Transformation rules, from current directory'), $Dd{R} ],
-	[ '-DF', N__('Manifest, from current directory'), $Dd{F} ],
+	[ '-DA', N__('Project root, from current directory'), $Dd{A} ],
+	[ '-DB', N__('Build directory, from the source tree'), $Dd{B} ],
+	[ '-Da', N__('Source directory, from the source tree'), $Dd{a} ],
+	[ '-Db', N__('Target directory, from the build directory'), $Dd{b} ],
+	[ '-Dc', N__('Cache directory, from the build directory'), $Dd{c} ],
+	[ '-DR', N__('Makefile, from the current directory'), $Dd{R} ],
+	[ '-DF', N__('Manifest, from the current directory'), $Dd{F} ],
 	[ '-De', N__('Directory marker'), $Dd{e} ],
 	[ "-Dbin.ruby", "Ruby command for the preview server", $Dd{"bin/ruby"} ],
 );
@@ -450,6 +452,7 @@ foreach (qw( b c )) {
 $D{e} =~ m!/! and die status 0, $cs->tagmsg(E => $cs->diag(__(
 	'${%s} may not contain a directory component.'), 'e'));
 preset_finish(\%D, \%O) if defined &preset_finish;
+configure_ruby(\%D);
 
 foreach (
 	[ config => 'var', \%d, \%dk, \%D, \%Dk ],
