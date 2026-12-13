@@ -72,11 +72,17 @@
 	<p>As of siteconf 0.03, there is minimal Windows support
 	(i.e. <code>$^O eq MSWin32</code>, or Strawberry Perl)
 	support, <em>provided</em> that your build backend runs
-	a POSIX Bourne shell.  (The <code>:Q</code> modifier only
-	knows how to quote for a Bourne shell.)  Even if you
-	happen to not run into bugs with path separators, you
-	are much better off cygwin (e.g. Git Bash), MinGW (e.g.
-	MSYS2), or WSL.</p>
+	a POSIX Bourne shell and handles the DOS path separator.
+	(The <code>:Q</code> modifier only knows how to quote for
+	a Bourne shell; and perhaps the biggest problem of them
+	all, there is no Make on Windows (unless you use the make
+	that comes with Strawberry Perl?  But again, this has not
+	been tested enough, and it’s becoming a challenge of its
+	own to guard siteconf itself against DOS path seps&hellip;.)</p>
+	<p>And even if you happen to not run into bugs with path
+	separators, you are much better off cygwin (e.g. Git Bash),
+	MinGW (e.g. MSYS2), or WSL.  TL;DR: support for Windows
+	is partial and may not see the light of the day.)</p>
 
 	<p>Mirrors on <a href="https://github.com/rapidcow/siteconf">GitHub</a>,
 	<a href="https://gitlab.com/rapidcow/siteconf">GitLab</a>,
