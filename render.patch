@@ -1,24 +1,24 @@
 --- a/render
 +++ b/render
-@@ -43,6 +43,8 @@
+@@ -34,6 +34,8 @@
  use RdKw::WwW::GenLib 0.03_00 qw( parse_base locate file2uri uri2file );
  use Template;
  use RdKw::WwW::GenGenLib::Template::Provider;
 +use Digest::SHA;
 +use File::Spec;
  
- # Definitions and options this renderer reads, exposed
+ # Definitions and options this renderer loads, exposed
  # under D and O.  Add names that your templates use here!
-@@ -204,7 +206,7 @@
- 		$file = $_[0];
- 		!!0;
+@@ -259,7 +261,7 @@
+ 			1;
+ 		}
+ 			or die Template::Exception->new($me => $@);
+-		$out;
++		rewrite($out);
  	},
--	locate => sub { locate(@O{qw( www/site_url www/base_url )}, $path, @_); },
-+	locate => sub { rewrite(locate(@O{qw( www/site_url www/base_url )}, $path, @_)); },
  	escape => sub {# (FILE[, unicode => 1, unicode_space => 1])
  		my $me = 'escape';
- 		@_ == 1 || @_ == 2
-@@ -235,6 +237,11 @@
+@@ -291,6 +293,11 @@
  			or die Template::Exception->new($me => $@);
  		$out;
  	},
@@ -30,7 +30,7 @@
  );
  
  #
-@@ -276,6 +283,8 @@
+@@ -332,6 +339,8 @@
  	DEFINITION => \%D,
  	ENCODING => 'UTF-8',
  	INCLUDE_PATH => [ '.', $D{a} ],
@@ -39,7 +39,7 @@
  })
  	or die status 0, "[TT] ", RdKw::WwW::GenGenLib::Template::Provider->error(), "\n";
  my $tt = Template->new({
-@@ -297,3 +306,70 @@
+@@ -354,3 +363,70 @@
  	or die status 0, $cs->tagmsg($prog => $cs->diag(__("cannot write to stdout: %m")));
  
  exit 0;  # goodbye!
