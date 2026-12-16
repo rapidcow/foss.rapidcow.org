@@ -68,7 +68,9 @@
       >-respecting sites are explicitly supported. :)  (With a
       bit of patchwork you can have it conditionally strip
       the <code>.html</code> suffix when the <code>-Osite_url</code>
-      schema is (refer to <a href="https://github.com/rapidcow/foss.rapidcow.org/blob/gh-pages/render.patch">us</a> as an
+      schema is (refer to <a href="[% SET patchlink =
+      'https://github.com/rapidcow-org/www-foss/blob/gh-pages/render.patch';
+      patchlink %]">us</a> as an
       example!))</li>
     <li><b>lazy</b>: soft manifest entries and dependencies
       allow you to build only a portion of your site without
@@ -132,7 +134,7 @@
       Web servers&hellip; I guess?); you should patch
       the TT <code>locate</code> function to post-process
       the path (again, you can refer to
-      <a href="https://github.com/rapidcow/foss.rapidcow.org/blob/gh-pages/render.patch">my patch</a>
+      <a href="[% patchlink %]">my patch</a>
       written for this very page.  (and if you must use
       Hugo-style pretty URL, name all of your files
       <code>index.html</code>!)
