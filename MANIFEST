@@ -29,3 +29,6 @@ MAKE docs
 	NEED project/trivnote/index.html
 	NEED    project/trivnote/ai.html
 	NEED    project/trivnote/help.html
+
+MAKE docs/all
+	NEED docs

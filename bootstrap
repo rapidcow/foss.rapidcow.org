@@ -10,5 +10,5 @@ do
 	esac
 done
 ./configure $q -DB="${B}"
-siteconf -gB "${B}" -Sclean=clean -Gredo -tdocs -odocs/all.do
+siteconf -gB "${B}" -Sclean=clean -Gredo -tdocs/all
 (cd "${B}" && mkdir -p .redo)
