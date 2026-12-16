@@ -2,11 +2,11 @@ Bdir=	.
 .PHONY: docs clean dev
 
 docs:
-	./bootstrap -q
-	redo docs
+	./bootstrap -qB ${Bdir}
+	(cd ${Bdir} && redo docs/all)
 
 clean:
-	./bootstrap -q
+	./bootstrap -qB ${Bdir}
 	redo clean
 
 dev: docs
